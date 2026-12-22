@@ -19,23 +19,32 @@ Specializing in Infrastructure Security.
   <tr>
     <!-- Project 1: Vaultify -->
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/0DayMonxrch/vaultify">Vaultify</a></h3>
-      <p><em>Zero-Knowledge Credentials &amp; Secret Manager</em> <a href="https://vaultify.dibyadipan.me">[Live Link]</a></p>
+      <h3 align="center">Vaultify</h3>
+      <p align="center"><em>Zero-knowledge secrets manager</em></p>
+      <p align="center">
+        <a href="https://vaultify.dibyadipan.me"><img alt="Live Demo" src="https://img.shields.io/badge/Live%20Demo-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+        <a href="https://github.com/0DayMonxrch/vaultify"><img alt="Source" src="https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+      </p>
+      <p align="center"><sub>Go &nbsp;|&nbsp; Argon2id &nbsp;|&nbsp; AES-256-GCM &nbsp;|&nbsp; GitHub Actions</sub></p>
       <ul>
-        <li>Designed per-project key derivation (Argon2id → AES-256-GCM) from an environment-only master key, so a database dump alone yields no recoverable plaintext.</li>
-        <li>Built a Go CLI that injects decrypted secrets into subprocess environments via exec.Cmd, removing .env files and disk writes from secret delivery.</li>
-        <li><strong>Pipeline Integration:</strong> Set up GitHub Actions CI with 4 passing checks (linting, container build test, security audit, GoReleaser CLI release) and unit tests for each module.</li>
+        <li><strong>Leak-safe storage:</strong> per-project keys, so a leaked database alone reveals no secrets</li>
+        <li><strong>No more .env files:</strong> a Go CLI injects secrets straight into running processes</li>
+        <li><strong>Shipped with CI:</strong> lint, security audit, container build and automated releases</li>
       </ul>
     </td>
     <!-- Project 2: Warden -->
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/0DayMonxrch/warden">Warden</a></h3>
-      <p><em>Static Security Scanner for Dockerfiles, Compose &amp; Kubernetes</em> <a href="https://warden.dibyadipan.me">[Live Link]</a></p>
+      <h3 align="center">Warden</h3>
+      <p align="center"><em>Security scanner for Docker &amp; Kubernetes configs</em></p>
+      <p align="center">
+        <a href="https://warden.dibyadipan.me"><img alt="Live Demo" src="https://img.shields.io/badge/Live%20Demo-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+        <a href="https://github.com/0DayMonxrch/warden"><img alt="Source" src="https://img.shields.io/badge/Source-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+      </p>
+      <p align="center"><sub>Go &nbsp;|&nbsp; OPA &nbsp;|&nbsp; AWS Lambda &nbsp;|&nbsp; Cloudflare</sub></p>
       <ul>
-        <li>Built a Go CLI and web app that audit Dockerfiles, Compose files and Kubernetes manifests before deployment, running 39 Trivy rules on embedded OPA plus 8 native rules, including cross-file RBAC attack paths.</li>
-        <li>Ran it on 23 sample Compose files from docker/awesome-compose: 246 findings (2 critical, 97 high, 147 medium); missing resource limits, capability drops, no-new-privileges and writable rootfs flagged in all 23 files, and exposed Docker sockets in 2 (8.7%).</li>
-        <li><strong>Serverless Deployment:</strong> Shipped on AWS Lambda behind a Cloudflare Worker with Google OIDC + PKCE sign-in, AES-256-GCM sealed sessions, in-memory scans (no uploads stored) and ~330 ms cold starts; GitHub Actions deploys via OIDC with no stored AWS keys and auto-rollback.</li>
-        <li><strong>Security Audit:</strong> Threat-modelled and pen-tested it with gosec, govulncheck, fuzzing and PoCs; found and fixed a single-request memory DoS (746 MB → 2 MB peak heap).</li>
+        <li><strong>Finds risks before deploy:</strong> 246 issues across 23 Docker sample projects, 2 critical</li>
+        <li><strong>Live on AWS:</strong> Google sign-in, auto-deploy on merge with automatic rollback</li>
+        <li><strong>Security-audited:</strong> found and fixed a memory-exhaustion bug (746 MB → 2 MB)</li>
       </ul>
     </td>
   </tr>
