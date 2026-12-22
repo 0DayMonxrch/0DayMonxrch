@@ -20,20 +20,22 @@ Specializing in Infrastructure Security.
     <!-- Project 1: Vaultify -->
     <td width="50%" valign="top">
       <h3><a href="https://github.com/0DayMonxrch/vaultify">Vaultify</a></h3>
-      <p>Zero-Knowledge Credentials & Secret Manager  <a href="https://vaultify.dibyadipan.me">[Live Link]</a></p> 
+      <p><em>Zero-Knowledge Credentials &amp; Secret Manager</em> <a href="https://vaultify.dibyadipan.me">[Live Link]</a></p>
       <ul>
-        <li>Designed   per-project   key   derivation   (Argon2id   →   AES-256-GCM)   from   an   environment-only   master   key,   so   a database  dump  alone  yields  no  recoverable  plaintext</li>
-        <li>Built  a  Go  CLI  that  injects  decrypted  secrets  into  subprocess  environments  via  exec.Cmd,  removing  .env  files  and disk  writes  from  secret  delivery.</li>
-        <li><strong>Pipeline Integration:</strong> Set   up   GitHub   Actions   CI   with   4   passing   checks   (linting,   container   build   test,   security   audit,   GoReleaser   CLI release)  and  unit  tests  for  each  module.</li>
+        <li>Designed per-project key derivation (Argon2id → AES-256-GCM) from an environment-only master key, so a database dump alone yields no recoverable plaintext.</li>
+        <li>Built a Go CLI that injects decrypted secrets into subprocess environments via exec.Cmd, removing .env files and disk writes from secret delivery.</li>
+        <li><strong>Pipeline Integration:</strong> Set up GitHub Actions CI with 4 passing checks (linting, container build test, security audit, GoReleaser CLI release) and unit tests for each module.</li>
       </ul>
     </td>
     <!-- Project 2: Warden -->
     <td width="50%" valign="top">
       <h3><a href="https://github.com/0DayMonxrch/warden">Warden</a></h3>
-      <p><em>Static  Security  Scanner  for  Dockerfiles  and  Kubernetes</em></p>
+      <p><em>Static Security Scanner for Dockerfiles, Compose &amp; Kubernetes</em> <a href="https://warden.dibyadipan.me">[Live Link]</a></p>
       <ul>
-        <li>A  Go  CLI  that  audits  Dockerfiles,  Compose  files & Kubernetes Manifests before  deployment</li>
-        <li>Ran it on 23 sample Compose files from docker/awesome-compose: 246 findings (2 critical, 97 high, 147 medium); missing resource limits, capability drops, no-new-privileges, and writable rootfs flagged in all 23 files, and exposed Docker sockets in 2 (8.7%)</li>
+        <li>Built a Go CLI and web app that audit Dockerfiles, Compose files and Kubernetes manifests before deployment, running 39 Trivy rules on embedded OPA plus 8 native rules, including cross-file RBAC attack paths.</li>
+        <li>Ran it on 23 sample Compose files from docker/awesome-compose: 246 findings (2 critical, 97 high, 147 medium); missing resource limits, capability drops, no-new-privileges and writable rootfs flagged in all 23 files, and exposed Docker sockets in 2 (8.7%).</li>
+        <li><strong>Serverless Deployment:</strong> Shipped on AWS Lambda behind a Cloudflare Worker with Google OIDC + PKCE sign-in, AES-256-GCM sealed sessions, in-memory scans (no uploads stored) and ~330 ms cold starts; GitHub Actions deploys via OIDC with no stored AWS keys and auto-rollback.</li>
+        <li><strong>Security Audit:</strong> Threat-modelled and pen-tested it with gosec, govulncheck, fuzzing and PoCs; found and fixed a single-request memory DoS (746 MB → 2 MB peak heap).</li>
       </ul>
     </td>
   </tr>
